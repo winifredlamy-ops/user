@@ -36,12 +36,6 @@ const IconSupport: React.FC = () => (
 const IconAbout: React.FC = () => (
 	<Svg path="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 15h-2v-6h2Zm0-8h-2V7h2Z" />
 )
-const IconAdmin: React.FC = () => (
-	<Svg path="M4 6h16v10H4Zm0 12h16v2H4zM6 8h5v6H6z" />
-)
-const IconPermission: React.FC = () => (
-	<Svg path="M12 2 2 7l10 5 10-5Zm0 7 10-5v8a10 10 0 1 1-20 0V4Z" />
-)
 
 export const Mine: React.FC = () => {
 	const navigate = useNavigate()
@@ -100,21 +94,6 @@ export const Mine: React.FC = () => {
 			<div className="card">
 				<button className="list-item danger" onClick={() => alert('已退出登录（示例）')}>
 					<div className="left"><span>退出登录</span></div>
-				</button>
-			</div>
-
-			<div className="section-title">管理</div>
-			<div className="card list-group">
-				<button className="list-item" onClick={() => navigate('/mine/admin')}>
-					<div className="left"><IconAdmin /><span>管理后台</span></div>
-					<Chevron />
-				</button>
-			</div>
-
-			<div className="card list-group">
-				<button className="list-item" onClick={() => navigate('/mine/permission')}>
-					<div className="left"><IconPermission /><span>开机(开机权限)</span></div>
-					<Chevron />
 				</button>
 			</div>
 		</div>
