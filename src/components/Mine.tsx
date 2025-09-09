@@ -44,16 +44,43 @@ export const Mine: React.FC = () => {
 			{/* 顶部标题栏 */}
 			<div className="mine-header">
 				<h1 className="page-title">我的</h1>
-			</div>
-			<div className="card balance">
-				<div className="balance-left">余额</div>
-				<div className="balance-right">
-					<span className="currency">¥</span>
-					<span className="amount">25</span>
+				<div className="header-actions">
+					<button className="icon-btn" aria-label="more">•••</button>
+					<button className="icon-btn" aria-label="scan">◎</button>
 				</div>
 			</div>
 
+			{/* 头像卡片 + 编辑资料 */}
+			<div className="card profile-card">
+				<div className="avatar">👤</div>
+				<div className="profile-info">
+					<div className="profile-name">林</div>
+					<button className="edit-link" onClick={() => alert('编辑资料')}>编辑资料</button>
+				</div>
+			</div>
+
+			{/* 三栏统计 */}
+			<div className="card stats-card">
+				<div className="stat-item">
+					<div className="stat-num">2</div>
+					<div className="stat-label">个人卡</div>
+				</div>
+				<div className="stat-item">
+					<div className="stat-num">0</div>
+					<div className="stat-label">企业卡</div>
+				</div>
+				<div className="stat-item">
+					<div className="stat-num">0</div>
+					<div className="stat-label">培训课</div>
+				</div>
+			</div>
+
+			{/* 功能列表 */}
 			<div className="card list-group">
+				<button className="list-item" onClick={() => navigate('/mine/messages')}>
+					<div className="left"><span className="list-icon">🎁</span><span>我的推荐</span></div>
+					<Chevron />
+				</button>
 				<button className="list-item" onClick={() => navigate('/mine/messages')}>
 					<div className="left"><IconMsg /><span>我的消息</span></div>
 					<Chevron />
