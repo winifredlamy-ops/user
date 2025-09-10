@@ -160,6 +160,19 @@
 	margin-bottom: 8px;
 }
 
+.date-time {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 14px;
+	color: #666;
+}
+
+.info-icon {
+	color: #666;
+	flex-shrink: 0;
+}
+
 .info-label {
 	font-size: 14px;
 	color: #666;
