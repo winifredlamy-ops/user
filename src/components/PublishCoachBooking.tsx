@@ -118,8 +118,9 @@ const mockBookings: BookingSlot[] = [
 const courseOptions = [
 	{ id: '1', name: "1对1私教", duration: "60分钟", price: "¥300" },
 	{ id: '2', name: "1对2私教", duration: "60分钟", price: "¥200/人" },
-	{ id: '3', name: "1对1高级", duration: "90分钟", price: "¥450" },
-	{ id: '4', name: "小团课", duration: "120分钟", price: "¥150/人" }
+	{ id: '3', name: "1对1导师", duration: "60分钟", price: "¥200" },
+	{ id: '4', name: "1对2导师", duration: "60分钟", price: "¥150/人" },
+	{ id: '5', name: "小团课", duration: "120分钟", price: "¥150/人" }
 ]
 
 const remarkTemplates = [
