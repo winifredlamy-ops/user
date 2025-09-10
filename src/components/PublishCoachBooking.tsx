@@ -147,7 +147,7 @@ const TimeVenueGrid: React.FC<{
 
 	return (
 		<div className="form-field">
-			<label className="field-label">选择时段和场地</label>
+			<label className="field-label">时段和场地选择</label>
 			<div className="booking-grid">
 				<div className="grid-header">
 					<div className="time-header">时段</div>
@@ -473,7 +473,7 @@ export const PublishCoachBooking: React.FC = () => {
 				/>
 				
 				<CalendarField 
-					label="选择日期" 
+					label="日期选择" 
 					selectedDate={selectedDate}
 					onDateSelect={setSelectedDate}
 				/>
