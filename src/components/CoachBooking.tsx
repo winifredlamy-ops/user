@@ -94,7 +94,7 @@ export const CoachBooking: React.FC = () => {
 
 			{/* 新建预约按钮 */}
 			<div className="new-reservation">
-				<button className="new-btn">
+				<button className="new-btn" onClick={() => navigate('/publish-coach-booking')}>
 					<Svg path="M12 5v14M5 12h14" />
 					预约教练
 				</button>

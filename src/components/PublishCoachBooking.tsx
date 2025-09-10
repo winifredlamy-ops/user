@@ -1,0 +1,505 @@
+import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import './PublishCoachBooking.css'
+
+// 定义场地数据类型
+interface Venue {
+  id: string
+  name: string
+}
+
+// 定义时段类型
+interface TimeSlot {
+  id: string
+  start: string
+  end: string
+}
+
+// 定义预订数据类型
+interface BookingSlot {
+  timeSlotId: string
+  venueId: string
+  available: boolean
+  bookedBy?: string
+}
+
+const Svg: React.FC<{ path: string; className?: string }> = ({ path, className }) => (
+	<svg className={className} viewBox="0 0 24 24" width="20" height="20" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+		<path d={path} />
+	</svg>
+)
+
+const IconChevronDown: React.FC = () => <Svg path="M6 9l6 6 6-6" />
+const IconChevronUp: React.FC = () => <Svg path="M18 15l-6-6-6 6" />
+const IconChevronLeft: React.FC = () => <Svg path="M15 18l-6-6 6-6" />
+const IconChevronRight: React.FC = () => <Svg path="M9 18l6-6-6-6" />
+const IconSave: React.FC = () => <Svg path="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z" />
+const IconSend: React.FC = () => <Svg path="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+const IconArrowLeft: React.FC = () => <Svg path="M19 12H5M12 19l-7-7 7-7" />
+
+const storeOptions = [
+	"TT网球（南油店）",
+	"TT网球（福田中心店）"
+]
+
+// 模拟场地数据
+const venues: Venue[] = [
+  { id: '1', name: '1号场' },
+  { id: '2', name: '2号场' },
+  { id: '3', name: '3号场' },
+  { id: '4', name: '4号场' },
+  { id: '5', name: '5号场' },
+  { id: '6', name: '6号场' },
+]
+
+// 模拟时段数据 - 简化为常用时段
+const timeSlots: TimeSlot[] = [
+  { id: '0600-0700', start: '06:00', end: '07:00' },
+  { id: '0700-0800', start: '07:00', end: '08:00' },
+  { id: '0800-0900', start: '08:00', end: '09:00' },
+  { id: '0900-1000', start: '09:00', end: '10:00' },
+  { id: '1000-1100', start: '10:00', end: '11:00' },
+  { id: '1100-1200', start: '11:00', end: '12:00' },
+  { id: '1200-1300', start: '12:00', end: '13:00' },
+  { id: '1300-1400', start: '13:00', end: '14:00' },
+  { id: '1400-1500', start: '14:00', end: '15:00' },
+  { id: '1500-1600', start: '15:00', end: '16:00' },
+  { id: '1600-1700', start: '16:00', end: '17:00' },
+  { id: '1700-1800', start: '17:00', end: '18:00' },
+  { id: '1800-1900', start: '18:00', end: '19:00' },
+  { id: '1900-2000', start: '19:00', end: '20:00' },
+  { id: '2000-2100', start: '20:00', end: '21:00' },
+  { id: '2100-2200', start: '21:00', end: '22:00' },
+]
+
+// 模拟预订状态数据
+const mockBookings: BookingSlot[] = [
+  { timeSlotId: '0800-0900', venueId: '1', available: false, bookedBy: '早起鸟' },
+  { timeSlotId: '0900-1000', venueId: '2', available: false, bookedBy: 'Don' },
+  { timeSlotId: '1400-1500', venueId: '3', available: false, bookedBy: '王教练' },
+  { timeSlotId: '1900-2000', venueId: '5', available: false, bookedBy: '夜猫子' },
+]
+
+const courseOptions = [
+	{ id: '1', name: "1对1私教", duration: "60分钟", price: "¥300" },
+	{ id: '2', name: "1对2私教", duration: "60分钟", price: "¥200/人" },
+	{ id: '3', name: "1对1高级", duration: "90分钟", price: "¥450" },
+	{ id: '4', name: "小团课", duration: "120分钟", price: "¥150/人" }
+]
+
+const remarkTemplates = [
+	"初学者",
+	"有基础，需要提高技巧",
+	"高级学员",
+	"青少年培训"
+]
+
+// 时段和场地网格组件
+const TimeVenueGrid: React.FC<{
+	selectedSlot: { timeSlotId: string, venueId: string } | null
+	onSlotSelect: (timeSlotId: string, venueId: string) => void
+}> = ({ selectedSlot, onSlotSelect }) => {
+	const getBookingStatus = (timeSlotId: string, venueId: string) => {
+		return mockBookings.find(b => b.timeSlotId === timeSlotId && b.venueId === venueId)
+	}
+
+	const handleSlotSelect = (timeSlotId: string, venueId: string) => {
+		const booking = getBookingStatus(timeSlotId, venueId)
+		if (booking?.available !== false) {
+			onSlotSelect(timeSlotId, venueId)
+		}
+	}
+
+	return (
+		<div className="form-field">
+			<label className="field-label">选择时段和场地</label>
+			<div className="booking-grid">
+				<div className="grid-header">
+					<div className="time-header">时段</div>
+					{venues.map(venue => (
+						<div key={venue.id} className="venue-header">
+							{venue.name}
+						</div>
+					))}
+				</div>
+
+				{timeSlots.map(timeSlot => (
+					<div key={timeSlot.id} className="grid-row">
+						<div className="time-cell">
+							<div className="time-range">
+								{timeSlot.start}<br />~<br />{timeSlot.end}
+							</div>
+						</div>
+						{venues.map(venue => {
+							const booking = getBookingStatus(timeSlot.id, venue.id)
+							const isSelected = selectedSlot?.timeSlotId === timeSlot.id && selectedSlot?.venueId === venue.id
+							const isAvailable = booking?.available !== false
+							
+							return (
+								<div 
+									key={venue.id}
+									className={`venue-cell ${!isAvailable ? 'unavailable' : ''} ${isSelected ? 'selected' : ''}`}
+									onClick={() => handleSlotSelect(timeSlot.id, venue.id)}
+								>
+									{isAvailable ? (
+										<div className="available-slot"></div>
+									) : (
+										<div className="booked-slot"></div>
+									)}
+								</div>
+							)
+						})}
+					</div>
+				))}
+			</div>
+		</div>
+	)
+}
+
+// 日历选择组件
+const CalendarField: React.FC<{ 
+	label: string; 
+	selectedDate: string;
+	onDateSelect: (date: string) => void;
+}> = ({ label, selectedDate, onDateSelect }) => {
+	const [currentMonth, setCurrentMonth] = useState(new Date())
+	
+	const getDaysInMonth = (date: Date) => {
+		const year = date.getFullYear()
+		const month = date.getMonth()
+		const firstDay = new Date(year, month, 1)
+		const lastDay = new Date(year, month + 1, 0)
+		const daysInMonth = lastDay.getDate()
+		const startingDayOfWeek = firstDay.getDay()
+		
+		const days = []
+		
+		for (let i = startingDayOfWeek - 1; i >= 0; i--) {
+			const prevDate = new Date(year, month, -i)
+			days.push({
+				date: prevDate.getDate(),
+				isCurrentMonth: false,
+				fullDate: prevDate
+			})
+		}
+		
+		for (let day = 1; day <= daysInMonth; day++) {
+			const currentDate = new Date(year, month, day)
+			days.push({
+				date: day,
+				isCurrentMonth: true,
+				fullDate: currentDate
+			})
+		}
+		
+		const remainingDays = 42 - days.length
+		for (let day = 1; day <= remainingDays; day++) {
+			const nextDate = new Date(year, month + 1, day)
+			days.push({
+				date: day,
+				isCurrentMonth: false,
+				fullDate: nextDate
+			})
+		}
+		
+		return days
+	}
+	
+	const formatDate = (date: Date) => {
+		const month = date.getMonth() + 1
+		const day = date.getDate()
+		const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六']
+		const weekday = weekdays[date.getDay()]
+		return `${month.toString().padStart(2, '0')}月${day.toString().padStart(2, '0')}日 ${weekday}`
+	}
+	
+	const isDateSelected = (date: Date) => {
+		if (!selectedDate) return false
+		return formatDate(date) === selectedDate
+	}
+	
+	const isDateAvailable = (date: Date) => {
+		const today = new Date()
+		today.setHours(0, 0, 0, 0)
+		return date >= today
+	}
+	
+	const handleDateSelect = (date: Date) => {
+		if (isDateAvailable(date)) {
+			onDateSelect(formatDate(date))
+		}
+	}
+	
+	const changeMonth = (increment: number) => {
+		setCurrentMonth(prev => {
+			const newDate = new Date(prev)
+			newDate.setMonth(prev.getMonth() + increment)
+			return newDate
+		})
+	}
+	
+	const days = getDaysInMonth(currentMonth)
+	const monthYear = `${currentMonth.getFullYear()}年${(currentMonth.getMonth() + 1).toString().padStart(2, '0')}月`
+	
+	return (
+		<div className="form-field">
+			<label className="field-label">{label}</label>
+			<div className="calendar-container">
+				<div className="calendar-header">
+					<button 
+						type="button"
+						className="calendar-nav-btn"
+						onClick={() => changeMonth(-1)}
+					>
+						<IconChevronLeft />
+					</button>
+					<span className="calendar-month-year">{monthYear}</span>
+					<button 
+						type="button"
+						className="calendar-nav-btn"
+						onClick={() => changeMonth(1)}
+					>
+						<IconChevronRight />
+					</button>
+				</div>
+				<div className="calendar-weekdays">
+					{['日', '一', '二', '三', '四', '五', '六'].map(weekday => (
+						<div key={weekday} className="calendar-weekday">{weekday}</div>
+					))}
+				</div>
+				<div className="calendar-days">
+					{days.map((day, index) => (
+						<button
+							key={index}
+							type="button"
+							className={`calendar-day ${
+								!day.isCurrentMonth ? 'other-month' : ''
+							} ${
+								isDateSelected(day.fullDate) ? 'selected' : ''
+							} ${
+								!isDateAvailable(day.fullDate) ? 'disabled' : ''
+							}`}
+							onClick={() => handleDateSelect(day.fullDate)}
+							disabled={!isDateAvailable(day.fullDate)}
+						>
+							{day.date}
+						</button>
+					))}
+				</div>
+			</div>
+		</div>
+	)
+}
+
+// 课程选择组件
+const CourseSelectionField: React.FC<{ 
+	label: string; 
+	courses: Array<{id: string, name: string, duration: string, price: string}>;
+	selectedCourse: string;
+	onCourseSelect: (courseId: string) => void;
+}> = ({ label, courses, selectedCourse, onCourseSelect }) => {
+	return (
+		<div className="form-field">
+			<label className="field-label">{label}</label>
+			<div className="course-grid">
+				{courses.map((course) => (
+					<div 
+						key={course.id} 
+						className={`course-grid-item ${selectedCourse === course.id ? 'selected' : ''}`}
+						onClick={() => onCourseSelect(course.id)}
+					>
+						<div className="course-name">{course.name}</div>
+						<div className="course-duration">{course.duration}</div>
+						<div className="course-price">{course.price}</div>
+						{selectedCourse === course.id && (
+							<div className="course-check">✓</div>
+						)}
+					</div>
+				))}
+			</div>
+		</div>
+	)
+}
+
+// 教练选择组件
+const CoachSelectionField: React.FC<{ 
+	label: string; 
+	coaches: Array<{id: string, name: string}>;
+	selectedCoach: string;
+	onCoachSelect: (coachId: string) => void;
+}> = ({ label, coaches, selectedCoach, onCoachSelect }) => {
+	return (
+		<div className="form-field">
+			<label className="field-label">{label}</label>
+			<div className="coach-grid">
+				{coaches.map((coach) => (
+					<div 
+						key={coach.id} 
+						className={`coach-grid-item ${selectedCoach === coach.id ? 'selected' : ''}`}
+						onClick={() => onCoachSelect(coach.id)}
+					>
+						<div className="coach-name">{coach.name}</div>
+						{selectedCoach === coach.id && (
+							<div className="coach-check">✓</div>
+						)}
+					</div>
+				))}
+			</div>
+		</div>
+	)
+}
+
+// 备注字段组件
+const RemarkField: React.FC<{ 
+	label: string; 
+	placeholder: string;
+	value: string;
+	onChange: (value: string) => void;
+}> = ({ label, placeholder, value, onChange }) => {
+	return (
+		<div className="form-field">
+			<label className="field-label">{label}</label>
+			<div className="remark-content">
+				<div className="template-buttons">
+					{remarkTemplates.map((template, index) => (
+						<button 
+							key={index}
+							className="template-btn"
+							onClick={() => onChange(template)}
+						>
+							{template}
+						</button>
+					))}
+				</div>
+				<textarea 
+					className="input-textarea"
+					placeholder={placeholder}
+					value={value}
+					onChange={(e) => onChange(e.target.value)}
+					rows={4}
+				/>
+			</div>
+		</div>
+	)
+}
+
+export const PublishCoachBooking: React.FC = () => {
+	const navigate = useNavigate()
+	const [selectedDate, setSelectedDate] = useState('')
+	const [selectedCourse, setSelectedCourse] = useState<string>('')
+	const [selectedCoach, setSelectedCoach] = useState<string>('')
+	const [studentPhone, setStudentPhone] = useState('')
+	const [studentNickname, setStudentNickname] = useState('')
+	const [remarks, setRemarks] = useState('')
+	const [selectedSlot, setSelectedSlot] = useState<{ timeSlotId: string, venueId: string } | null>(null)
+	
+	// 模拟教练数据库
+	const coachDatabase = [
+		{ id: '1', name: '张教练' },
+		{ id: '2', name: '李教练' },
+		{ id: '3', name: '王教练' },
+		{ id: '4', name: '陈教练' },
+		{ id: '5', name: '刘教练' },
+		{ id: '6', name: '赵教练' },
+	]
+	
+	const handleSlotSelect = (timeSlotId: string, venueId: string) => {
+		setSelectedSlot({ timeSlotId, venueId })
+	}
+	
+	const handleSubmit = () => {
+		// 验证必填字段
+		if (!selectedDate || !selectedSlot || !selectedCourse) {
+			alert('请填写必填项：日期、时段场地、课程类型')
+			return
+		}
+		
+		alert('教练预约提交成功！')
+		navigate('/coach-booking')
+	}
+	
+	return (
+		<div className="page publish-coach-booking">
+			<div className="publish-header">
+				<button className="back-btn" onClick={() => navigate('/coach-booking')}>
+					<IconArrowLeft />
+				</button>
+				<h1 className="publish-title">预约教练</h1>
+				<div className="header-placeholder"></div>
+			</div>
+			
+			<div className="publish-content">
+				<CalendarField 
+					label="选择日期" 
+					selectedDate={selectedDate}
+					onDateSelect={setSelectedDate}
+				/>
+				
+				{selectedDate && (
+					<TimeVenueGrid 
+						selectedSlot={selectedSlot}
+						onSlotSelect={handleSlotSelect}
+					/>
+				)}
+				
+				<CourseSelectionField 
+					label="课程类型" 
+					courses={courseOptions}
+					selectedCourse={selectedCourse}
+					onCourseSelect={setSelectedCourse}
+				/>
+				
+				<CoachSelectionField 
+					label="指定教练 (选填)"
+					coaches={coachDatabase}
+					selectedCoach={selectedCoach}
+					onCoachSelect={setSelectedCoach}
+				/>
+				
+				<div className="form-field">
+					<label className="field-label">联系电话</label>
+					<div className="field-input">
+						<input 
+							type="text" 
+							className="input-text"
+							placeholder="请输入手机号"
+							value={studentPhone}
+							onChange={(e) => setStudentPhone(e.target.value)}
+						/>
+					</div>
+				</div>
+				
+				<div className="form-field">
+					<label className="field-label">姓名</label>
+					<div className="field-input">
+						<input 
+							type="text" 
+							className="input-text"
+							placeholder="请输入姓名"
+							value={studentNickname}
+							onChange={(e) => setStudentNickname(e.target.value)}
+						/>
+					</div>
+				</div>
+				
+				<RemarkField 
+					label="特殊要求 (选填)" 
+					placeholder="请输入特殊要求或备注"
+					value={remarks}
+					onChange={setRemarks}
+				/>
+			</div>
+			
+			<div className="publish-actions">
+				<button className="save-btn" onClick={() => alert('已保存草稿')}>
+					<IconSave />
+					<span>保存</span>
+				</button>
+				<button className="publish-btn" onClick={handleSubmit}>
+					<IconSend />
+					<span>提交预约</span>
+				</button>
+			</div>
+		</div>
+	)
+}
