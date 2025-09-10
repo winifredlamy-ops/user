@@ -162,7 +162,7 @@ const CalendarField: React.FC<{
 	selectedDate: string;
 	onDateSelect: (date: string) => void;
 }> = ({ label, selectedDate, onDateSelect }) => {
-	const [currentMonth, setCurrentMonth] = useState(new Date())
+	const [currentMonth, setCurrentMonth] = useState(new Date(2025, 7, 1)) // 2025年8月
 	
 	const getDaysInMonth = (date: Date) => {
 		const year = date.getFullYear()
@@ -219,9 +219,9 @@ const CalendarField: React.FC<{
 	}
 	
 	const isDateAvailable = (date: Date) => {
-		const today = new Date()
-		today.setHours(0, 0, 0, 0)
-		return date >= today
+		const minDate = new Date(2025, 7, 10) // 2025年8月10日开始可选
+		minDate.setHours(0, 0, 0, 0)
+		return date >= minDate
 	}
 	
 	const handleDateSelect = (date: Date) => {
