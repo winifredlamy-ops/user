@@ -76,7 +76,7 @@ export const Home: React.FC = () => {
 					<Svg path="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" className="btn-icon" />
 					<span className="btn-text">去订场</span>
 				</button>
-				<button className="action-btn coach-booking">
+				<button className="action-btn coach-booking" onClick={() => navigate('/coach-booking')}>
 					<Svg path="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" className="btn-icon" />
 					<span className="btn-text">约教练</span>
 					<span className="btn-subtitle">8位可约</span>
