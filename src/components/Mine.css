@@ -41,10 +41,13 @@
 /* 为固定标题栏添加顶部间距 */
 
 .mine.compact {
-	padding-top: 64px; /* 标题栏高度56px + 少量间距 */
-	padding-bottom: 0; /* 移除底部padding，让App.css处理 */
-	height: calc(100vh - 64px); /* 减去顶部间距的高度 */
-	overflow-y: auto;
+	padding-top: 56px; /* 标题栏高度 */
+	padding-bottom: 60px; /* 底部导航栏高度 */
+	height: calc(100vh - 116px); /* 减去顶部标题栏和底部导航栏 */
+	overflow-y: auto; /* 允许垂直滚动，但尽量让内容适应 */
+	display: flex;
+	flex-direction: column;
+	gap: 4px; /* 减少组件间距 */
 }
 
 .card.balance {
@@ -61,7 +64,8 @@
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	padding: 16px;
+	padding: 8px 12px; /* 进一步减少内边距 */
+	margin-top: 8px; /* 减少顶部间距 */
 }
 
 .avatar {
@@ -89,7 +93,7 @@
 }
 
 .stat-item {
-	padding: 18px 8px;
+	padding: 10px 8px; /* 进一步减少内边距 */
 	text-align: center;
 	background: #fff;
 	border-right: 1px solid #f0f0f0;
@@ -129,11 +133,11 @@
 }
 
 .list-item {
-	min-height: 48px;
+	min-height: 40px; /* 减少最小高度 */
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 14px 12px;
+	padding: 8px 12px; /* 减少内边距 */
 	font-size: 16px;
 	width: 100%;
 	background: transparent;
@@ -176,27 +180,28 @@
 	font-size: 12px;
 }
 
-.page.compact {
-	padding: 0;
-	height: 100vh;
-	overflow: hidden; /* 禁用滚动 */
-	display: flex;
-	flex-direction: column;
+/* 确保卡片间距紧凑 */
+.mine.compact .card {
+	margin: 2px 0; /* 最小化卡片间距 */
+	border-radius: 8px;
+	background: white;
+	border: 1px solid #f0f0f0;
 }
 
-.page.compact .card {
-	margin: 2px 0; /* 减少卡片间距 */
+/* 调整头像大小 */
+.mine.compact .avatar {
+	width: 48px;
+	height: 48px;
+	font-size: 24px;
 }
 
-.page.compact .list-item {
-	min-height: 40px; /* 减少最小高度 */
-	padding: 10px; /* 减少内边距 */
+/* 调整统计数字字体大小 */
+.mine.compact .stat-num {
+	font-size: 20px;
 }
 
-.page.compact .section-title {
-	margin: 8px 4px 4px;
-}
-
-.page.compact .card.balance {
-	padding: 12px; /* 减少内边距 */
+/* 调整统计标签字体大小 */
+.mine.compact .stat-label {
+	font-size: 12px;
+	margin-top: 2px;
 }
