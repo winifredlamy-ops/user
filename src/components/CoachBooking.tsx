@@ -29,7 +29,7 @@ export const CoachBooking: React.FC = () => {
 					<div className="card-header">
 						<div className="title-section">
 							<h3 className="card-title">网球私教课程</h3>
-							<div className="date-time">2024年12月20日 14:00-16:00</div>
+							<div className="date-time">2025年8月18日 14:00-16:00</div>
 						</div>
 						<div className="status-section">
 							<button className="status-btn pending">待确认</button>
@@ -60,7 +60,7 @@ export const CoachBooking: React.FC = () => {
 					<div className="card-header">
 						<div className="title-section">
 							<h3 className="card-title">网球基础训练</h3>
-							<div className="date-time">2024年12月18日 10:00-12:00</div>
+							<div className="date-time">2025年8月15日 10:00-12:00</div>
 						</div>
 						<div className="status-section">
 							<button className="status-btn accepted">已确认</button>
