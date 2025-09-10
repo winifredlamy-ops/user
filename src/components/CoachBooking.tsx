@@ -37,10 +37,6 @@ export const CoachBooking: React.FC = () => {
 					</div>
 					<div className="card-content">
 						<div className="info-row">
-							<span className="info-label">教练：</span>
-							<span className="info-text">张教练</span>
-						</div>
-						<div className="info-row">
 							<span className="info-label">场地：</span>
 							<span className="info-text">TT网球-24H 南油店 1号场</span>
 						</div>
