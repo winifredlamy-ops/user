@@ -28,7 +28,7 @@ export const CoachBooking: React.FC = () => {
 				<div className="reservation-card">
 					<div className="card-header">
 						<div className="title-section">
-							<h3 className="card-title">网球私教课程</h3>
+							<h3 className="card-title">周末单次小团课体验-4人班/120分钟</h3>
 							<div className="date-time">2025年8月18日 14:00-16:00</div>
 						</div>
 						<div className="status-section">
