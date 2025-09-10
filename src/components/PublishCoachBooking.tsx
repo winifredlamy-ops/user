@@ -38,9 +38,44 @@ const IconSend: React.FC = () => <Svg path="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z
 const IconArrowLeft: React.FC = () => <Svg path="M19 12H5M12 19l-7-7 7-7" />
 
 const storeOptions = [
-	"TT网球（南油店）",
-	"TT网球（福田中心店）"
+	"TT网球（福田店）",
+	"TT网球（南山店）"
 ]
+
+// 门店选择组件
+const CheckboxField: React.FC<{ 
+	label: string; 
+	options: string[];
+	values: string[];
+	onChange: (values: string[]) => void;
+}> = ({ label, options, values, onChange }) => {
+	const handleCheckboxChange = (option: string) => {
+		if (values.includes(option)) {
+			onChange(values.filter(v => v !== option));
+		} else {
+			onChange([...values, option]);
+		}
+	};
+
+	return (
+		<div className="form-field">
+			<label className="field-label">{label}</label>
+			<div className="checkbox-group">
+				{options.map((option, index) => (
+					<label key={index} className="checkbox-item">
+						<input 
+							type="checkbox" 
+							value={option}
+							checked={values.includes(option)}
+							onChange={() => handleCheckboxChange(option)}
+						/>
+						<span className="checkbox-label">{option}</span>
+					</label>
+				))}
+			</div>
+		</div>
+	)
+}
 
 // 模拟场地数据
 const venues: Venue[] = [
@@ -385,6 +420,7 @@ const RemarkField: React.FC<{
 
 export const PublishCoachBooking: React.FC = () => {
 	const navigate = useNavigate()
+	const [selectedStores, setSelectedStores] = useState<string[]>([])
 	const [selectedDate, setSelectedDate] = useState('')
 	const [selectedCourse, setSelectedCourse] = useState<string>('')
 	const [selectedCoach, setSelectedCoach] = useState<string>('')
@@ -429,6 +465,13 @@ export const PublishCoachBooking: React.FC = () => {
 			</div>
 			
 			<div className="publish-content">
+				<CheckboxField 
+					label="网球门店" 
+					options={storeOptions}
+					values={selectedStores}
+					onChange={setSelectedStores}
+				/>
+				
 				<CalendarField 
 					label="选择日期" 
 					selectedDate={selectedDate}
