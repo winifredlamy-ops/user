@@ -11,6 +11,7 @@ const Svg: React.FC<{ path: string; className?: string }> = ({ path, className }
 const IconClock: React.FC = () => <Svg path="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm3 11h-4V7h2v4h2Z" className="info-icon" />
 const IconMapPin: React.FC = () => <Svg path="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" className="info-icon" />
 const IconMoney: React.FC = () => <Svg path="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z" className="info-icon" />
+const IconUser: React.FC = () => <Svg path="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" className="info-icon" />
 
 export const CoachBooking: React.FC = () => {
 	const navigate = useNavigate()
@@ -61,10 +62,10 @@ export const CoachBooking: React.FC = () => {
 				<div className="reservation-card">
 					<div className="card-header">
 						<div className="title-section">
-							<h3 className="card-title">网球基础训练</h3>
+							<h3 className="card-title">1对2私教体验课-室内60分钟</h3>
 							<div className="date-time">
 								<IconClock />
-								<span>2025年8月15日 10:00-12:00</span>
+								<span>2025年8月15日 10:00-11:00</span>
 							</div>
 						</div>
 						<div className="status-section">
@@ -73,16 +74,19 @@ export const CoachBooking: React.FC = () => {
 					</div>
 					<div className="card-content">
 						<div className="info-row">
+							<IconUser />
+							<span className="info-text">李教练</span>
+						</div>
+						<div className="info-row">
 							<IconMapPin />
 							<span className="info-text">TT网球-24H 南油店 2号场</span>
 						</div>
 						<div className="info-row">
 							<IconMoney />
-							<span className="info-text">¥250/2小时</span>
+							<span className="info-text">¥250/1小时</span>
 						</div>
 						<div className="card-footer">
-							<button className="details-btn">查看详情</button>
-							<div className="review-status">已确认</div>
+							<button className="details-btn">详情</button>
 						</div>
 					</div>
 				</div>
