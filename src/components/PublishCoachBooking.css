@@ -319,13 +319,25 @@
 	z-index: 2;
 }
 
-.time-header, .venue-header {
+.time-header {
 	padding: 12px 8px;
 	text-align: center;
 	font-size: 14px;
 	font-weight: 600;
 	color: #333;
 	border-right: 1px solid #e5e7eb;
+}
+
+.venue-header {
+	padding: 12px 4px;
+	text-align: center;
+	font-size: 12px;
+	font-weight: 600;
+	color: #333;
+	border-right: 1px solid #e5e7eb;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
 .time-header {
