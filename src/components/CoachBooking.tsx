@@ -18,7 +18,7 @@ export const CoachBooking: React.FC = () => {
 				<button className="back-btn" onClick={() => navigate('/home')}>
 					<Svg path="M15 18l-6-6 6-6" />
 				</button>
-				<h1 className="page-title">约教练</h1>
+				<h1 className="page-title">我的约课</h1>
 				<div className="header-placeholder"></div>
 			</div>
 
