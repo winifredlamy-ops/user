@@ -54,7 +54,7 @@ export const CoachBookingNotification: React.FC = () => {
       <div className="notification-time">{currentTime}</div>
 
       <div className="notification-content">
-        <div className="message-card">
+        <div className="message-card" onClick={() => navigate('/coach-booking-detail', { state: bookingData })} style={{ cursor: 'pointer' }}>
           <div className="message-header">
             <h2 className="message-title">约课发布通知</h2>
             <button className="more-btn">
