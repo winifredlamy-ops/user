@@ -131,8 +131,8 @@
 .card-footer {
 	display: flex;
 	align-items: center;
+	justify-content: space-between;
 	margin-top: 12px;
-	padding-right: 16px; /* 与card-header的padding保持一致 */
 }
 
 .details-btn {
@@ -146,11 +146,13 @@
 }
 
 .review-status {
-	font-size: 14px;
-	color: #d97706;
+	padding: 6px 12px;
+	border-radius: 16px;
+	border: none;
+	font-size: 12px;
 	font-weight: 500;
-	margin-left: auto; /* 推到右边 */
-	text-align: right;
+	background: #f4e5d3;
+	color: #8b4513;
 }
 
 .info-row {

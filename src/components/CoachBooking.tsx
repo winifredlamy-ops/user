@@ -87,6 +87,7 @@ export const CoachBooking: React.FC = () => {
 						</div>
 						<div className="card-footer">
 							<button className="details-btn">详情</button>
+							<div className="review-status">待评价</div>
 						</div>
 					</div>
 				</div>
