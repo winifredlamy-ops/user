@@ -537,7 +537,9 @@ export const PublishCoachBooking: React.FC = () => {
 		
 		setShowToast(true)
 		setTimeout(() => {
-			navigate('/coach-booking-notification', { state: bookingData })
+			// 如果是编辑模式，返回我的约课页面
+			// 如果是新建模式，也返回我的约课页面
+			navigate('/coach-booking')
 		}, 2000)
 	}
 	
@@ -636,7 +638,7 @@ export const PublishCoachBooking: React.FC = () => {
 			
 			{showToast && (
 				<Toast 
-					message="发布成功" 
+					message={editData ? "更改成功" : "预约成功"} 
 					type="success"
 					onClose={() => setShowToast(false)}
 				/>
