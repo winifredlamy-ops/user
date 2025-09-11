@@ -435,10 +435,10 @@ export const PublishCoachBooking: React.FC = () => {
 	const [selectedDate, setSelectedDate] = useState('')
 	const [selectedCourse, setSelectedCourse] = useState<string>('')
 	const [selectedCoach, setSelectedCoach] = useState<string>('')
+	const [selectedSlot, setSelectedSlot] = useState<{ timeSlotId: string, venueId: string } | null>(null)
 	const [studentPhone, setStudentPhone] = useState('')
 	const [studentNickname, setStudentNickname] = useState('')
 	const [remarks, setRemarks] = useState('')
-	const [selectedSlot, setSelectedSlot] = useState<{ timeSlotId: string, venueId: string } | null>(null)
 	const [showToast, setShowToast] = useState(false)
 	
 	// 模拟教练数据库
@@ -519,27 +519,26 @@ export const PublishCoachBooking: React.FC = () => {
 	}
 	
 	const handleSubmit = () => {
-		// 验证必填字段
-		if (!selectedDate || !selectedSlot || !selectedCourse) {
-			alert('请填写必填项：日期、时段场地、课程类型')
+		if (!studentPhone || !studentNickname) {
+			alert('请填写联系方式和姓名')
 			return
-		}
-		
-		// 准备预约数据
-		const bookingData = {
-			store: selectedStores[0] || 'TT网球（南山中心店）',
-			date: selectedDate.split(' ')[0],
-			timeSlot: timeSlots.find(t => t.id === selectedSlot.timeSlotId)?.start + '-' + 
-			         timeSlots.find(t => t.id === selectedSlot.timeSlotId)?.end,
-			course: courseOptions.find(c => c.id === selectedCourse)?.name,
-			venue: venues.find(v => v.id === selectedSlot.venueId)?.name
 		}
 		
 		setShowToast(true)
 		setTimeout(() => {
-			// 如果是编辑模式，返回我的约课页面
-			// 如果是新建模式，也返回我的约课页面
-			navigate('/coach-booking')
+			navigate('/coach-booking-notification', { 
+				state: {
+					stores: selectedStores,
+					date: selectedDate,
+					course: selectedCourse,
+					timeSlot: selectedSlot?.timeSlotId,
+					venue: selectedSlot?.venueId,
+					coach: selectedCoach,
+					studentPhone,
+					studentNickname,
+					remarks
+				}
+			})
 		}, 2000)
 	}
 	
@@ -591,11 +590,14 @@ export const PublishCoachBooking: React.FC = () => {
 					onCoachSelect={setSelectedCoach}
 				/>
 				
+				{/* 学员信息 */}
+				<h3 className="section-title">学员信息</h3>
+				
 				<div className="form-field">
-					<label className="field-label">联系电话</label>
+					<label className="field-label">联系方式</label>
 					<div className="field-input">
 						<input 
-							type="text" 
+							type="tel" 
 							className="input-text"
 							placeholder="请输入手机号"
 							value={studentPhone}
@@ -623,6 +625,32 @@ export const PublishCoachBooking: React.FC = () => {
 					value={remarks}
 					onChange={setRemarks}
 				/>
+			</div>
+			
+			{/* 优惠卡券 */}
+			<div className="booking-section">
+				<h3 className="section-title">优惠卡券</h3>
+				
+				<div className="coupon-item">
+					<input type="checkbox" id="store-value" className="coupon-checkbox" />
+					<label htmlFor="store-value" className="coupon-label">储值并付款</label>
+				</div>
+				
+				<div className="coupon-values">
+					<span className="value-option">充500赠100</span>
+					<span className="value-option">充1000赠250</span>
+				</div>
+				
+				<div className="coupon-item">
+					<input type="checkbox" id="store-pay" className="coupon-checkbox" />
+					<label htmlFor="store-pay" className="coupon-label">储值支付</label>
+				</div>
+				
+				<div className="refund-notice">
+					<p className="notice-title">退课须知：</p>
+					<p className="notice-text">距离开课时间大于6小时取消预约，支持全额退款；</p>
+					<p className="notice-text">距离开课时间不满6小时取消预约，不支持退款。</p>
+				</div>
 			</div>
 			
 			<div className="publish-actions">

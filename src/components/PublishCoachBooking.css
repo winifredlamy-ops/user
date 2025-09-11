@@ -170,6 +170,72 @@
 	height: 20px;
 }
 
+/* 优惠卡券样式 */
+.coupon-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.coupon-checkbox {
+	width: 18px;
+	height: 18px;
+	border: 2px solid #d1d5db;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.coupon-checkbox:checked {
+	background-color: #4CAF50;
+	border-color: #4CAF50;
+}
+
+.coupon-label {
+	font-size: 14px;
+	color: #1f2937;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.coupon-values {
+	margin-left: 26px;
+	margin-bottom: 16px;
+	display: flex;
+	gap: 32px;
+}
+
+.value-option {
+	font-size: 14px;
+	color: #6b7280;
+}
+
+.refund-notice {
+	margin-top: 16px;
+	padding: 12px;
+	background: #f9fafb;
+	border-radius: 8px;
+	border: 1px solid #e5e7eb;
+}
+
+.notice-title {
+	font-size: 14px;
+	color: #1f2937;
+	font-weight: 500;
+	margin: 0 0 8px 0;
+}
+
+.notice-text {
+	font-size: 13px;
+	color: #6b7280;
+	line-height: 1.6;
+	margin: 0 0 4px 0;
+}
+
+.notice-text:last-child {
+	margin-bottom: 0;
+}
+
 .remark-content {
 	display: flex;
 	flex-direction: column;
