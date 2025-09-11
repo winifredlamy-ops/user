@@ -6,6 +6,7 @@ import { BookingPage } from './BookingPage'
 import { Mine } from './Mine'
 import { CoachBooking } from './CoachBooking'
 import { PublishCoachBooking } from './PublishCoachBooking'
+import { CoachBookingNotification } from './CoachBookingNotification'
 
 const Svg: React.FC<{ path: string; className?: string }> = ({ path, className }) => (
 	<svg className={className} viewBox="0 0 24 24" width="20" height="20" aria-hidden>
@@ -34,6 +35,7 @@ export const App: React.FC = () => {
 					<Route path="/booking" element={<BookingPage />} />
 					<Route path="/coach-booking" element={<CoachBooking />} />
 					<Route path="/publish-coach-booking" element={<PublishCoachBooking />} />
+					<Route path="/coach-booking-notification" element={<CoachBookingNotification />} />
 					<Route path="/events" element={<Events />} />
 					<Route path="/orders" element={<Orders />} />
 					<Route path="/mine" element={<Mine />} />

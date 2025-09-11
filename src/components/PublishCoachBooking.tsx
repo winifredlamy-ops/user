@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import './PublishCoachBooking.css'
+import { Toast } from './Toast'
 
 // 定义场地数据类型
 interface Venue {
@@ -429,6 +430,7 @@ export const PublishCoachBooking: React.FC = () => {
 	const [studentNickname, setStudentNickname] = useState('')
 	const [remarks, setRemarks] = useState('')
 	const [selectedSlot, setSelectedSlot] = useState<{ timeSlotId: string, venueId: string } | null>(null)
+	const [showToast, setShowToast] = useState(false)
 	
 	// 模拟教练数据库
 	const coachDatabase = [
@@ -451,8 +453,20 @@ export const PublishCoachBooking: React.FC = () => {
 			return
 		}
 		
-		alert('教练预约提交成功！')
-		navigate('/coach-booking')
+		// 准备预约数据
+		const bookingData = {
+			store: selectedStores[0] || 'TT网球（南山中心店）',
+			date: selectedDate.split(' ')[0],
+			timeSlot: timeSlots.find(t => t.id === selectedSlot.timeSlotId)?.start + '-' + 
+			         timeSlots.find(t => t.id === selectedSlot.timeSlotId)?.end,
+			course: courseOptions.find(c => c.id === selectedCourse)?.name,
+			venue: venues.find(v => v.id === selectedSlot.venueId)?.name
+		}
+		
+		setShowToast(true)
+		setTimeout(() => {
+			navigate('/coach-booking-notification', { state: bookingData })
+		}, 2000)
 	}
 	
 	return (
@@ -527,8 +541,8 @@ export const PublishCoachBooking: React.FC = () => {
 				</div>
 				
 				<RemarkField 
-					label="特殊要求 (选填)" 
-					placeholder="请输入特殊要求或备注"
+					label="备注 (选填)" 
+					placeholder="请输入备注"
 					value={remarks}
 					onChange={setRemarks}
 				/>
@@ -544,6 +558,14 @@ export const PublishCoachBooking: React.FC = () => {
 					<span>提交预约</span>
 				</button>
 			</div>
+			
+			{showToast && (
+				<Toast 
+					message="发布成功" 
+					type="success"
+					onClose={() => setShowToast(false)}
+				/>
+			)}
 		</div>
 	)
 }
