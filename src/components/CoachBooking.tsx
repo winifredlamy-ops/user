@@ -108,7 +108,7 @@ export const CoachBooking: React.FC = () => {
 									status: 'confirmed'
 								}
 							})}>详情</button>
-							<div className="review-status">待评价</div>
+							<button className="review-status" onClick={() => navigate('/coach-evaluation')}>待评价</button>
 						</div>
 					</div>
 				</div>
