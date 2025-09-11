@@ -53,7 +53,17 @@ export const CoachBooking: React.FC = () => {
 							<span className="info-text">¥300/2小时</span>
 						</div>
 						<div className="card-footer">
-							<button className="details-btn">详情</button>
+							<button className="details-btn" onClick={() => navigate('/coach-booking-detail', { 
+								state: {
+									course: '周末单次小团课体验-4人班/120分钟',
+									date: '2025年8月18日',
+									timeSlot: '14:00-16:00',
+									venue: '1号场',
+									store: 'TT网球-24H 南油店',
+									price: '¥300/2小时',
+									status: 'pending'
+								}
+							})}>详情</button>
 						</div>
 					</div>
 				</div>
@@ -86,7 +96,18 @@ export const CoachBooking: React.FC = () => {
 							<span className="info-text">¥250/1小时</span>
 						</div>
 						<div className="card-footer">
-							<button className="details-btn">详情</button>
+							<button className="details-btn" onClick={() => navigate('/coach-booking-detail', { 
+								state: {
+									course: '1对2私教体验课-室内60分钟',
+									date: '2025年8月15日',
+									timeSlot: '10:00-11:00',
+									venue: '2号场',
+									store: 'TT网球-24H 南油店',
+									coach: '李教练',
+									price: '¥250/1小时',
+									status: 'confirmed'
+								}
+							})}>详情</button>
 							<div className="review-status">待评价</div>
 						</div>
 					</div>
