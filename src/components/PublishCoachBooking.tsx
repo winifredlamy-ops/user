@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import React, { useState, useEffect } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
 import './PublishCoachBooking.css'
 import { Toast } from './Toast'
 
@@ -422,6 +422,9 @@ const RemarkField: React.FC<{
 
 export const PublishCoachBooking: React.FC = () => {
 	const navigate = useNavigate()
+	const location = useLocation()
+	const editData = location.state // 从详情页传递过来的数据
+	
 	const [selectedStores, setSelectedStores] = useState<string[]>([])
 	const [selectedDate, setSelectedDate] = useState('')
 	const [selectedCourse, setSelectedCourse] = useState<string>('')
@@ -441,6 +444,51 @@ export const PublishCoachBooking: React.FC = () => {
 		{ id: '5', name: '刘教练' },
 		{ id: '6', name: '赵教练' },
 	]
+	
+	// 如果有编辑数据，预填充表单
+	useEffect(() => {
+		if (editData) {
+			// 预填充门店  
+			if (editData.store) {
+				// 转换门店名称格式
+				if (editData.store.includes('南油店')) {
+					setSelectedStores(['TT网球（南山店）'])
+				} else if (editData.store.includes('福田')) {
+					setSelectedStores(['TT网球（福田店）'])
+				}
+			}
+			
+			// 预填充日期
+			if (editData.date) {
+				const dateStr = editData.date + ' 星期四 10:00'
+				setSelectedDate(dateStr)
+			}
+			
+			// 预填充课程类型
+			if (editData.course) {
+				// 根据课程名称匹配课程ID
+				const course = courseOptions.find(c => {
+					if (editData.course.includes('1对2') && editData.course.includes('私教')) {
+						return c.name === '1对2私教'
+					} else if (editData.course.includes('1对2') && editData.course.includes('导师')) {
+						return c.name === '1对2导师'
+					}
+					return false
+				})
+				if (course) {
+					setSelectedCourse(course.id)
+				}
+			}
+			
+			// 预填充教练
+			if (editData.coach) {
+				const coach = coachDatabase.find(c => c.name === editData.coach)
+				if (coach) {
+					setSelectedCoach(coach.id)
+				}
+			}
+		}
+	}, [editData])
 	
 	const handleSlotSelect = (timeSlotId: string, venueId: string) => {
 		setSelectedSlot({ timeSlotId, venueId })

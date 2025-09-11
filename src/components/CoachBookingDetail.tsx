@@ -193,7 +193,7 @@ export const CoachBookingDetail: React.FC = () => {
 			</div>
 			
 			<div className="detail-actions">
-				<button className="change-btn" onClick={() => navigate('/publish-coach-booking')}>
+				<button className="change-btn" onClick={() => navigate('/publish-coach-booking', { state: bookingData })}>
 					<IconEdit />
 					<span>更改预约</span>
 				</button>
