@@ -49,8 +49,10 @@ const CheckboxField: React.FC<{
 	options: string[];
 	values: string[];
 	onChange: (values: string[]) => void;
-}> = ({ label, options, values, onChange }) => {
+	disabled?: boolean;
+}> = ({ label, options, values, onChange, disabled = false }) => {
 	const handleCheckboxChange = (option: string) => {
+		if (disabled) return;
 		if (values.includes(option)) {
 			onChange(values.filter(v => v !== option));
 		} else {
@@ -69,6 +71,7 @@ const CheckboxField: React.FC<{
 							value={option}
 							checked={values.includes(option)}
 							onChange={() => handleCheckboxChange(option)}
+							disabled={disabled}
 						/>
 						<span className="checkbox-label">{option}</span>
 					</label>
@@ -198,7 +201,8 @@ const CalendarField: React.FC<{
 	label: string; 
 	selectedDate: string;
 	onDateSelect: (date: string) => void;
-}> = ({ label, selectedDate, onDateSelect }) => {
+	disabled?: boolean;
+}> = ({ label, selectedDate, onDateSelect, disabled = false }) => {
 	const [currentMonth, setCurrentMonth] = useState(new Date(2025, 7, 1)) // 2025年8月
 	
 	const getDaysInMonth = (date: Date) => {
@@ -262,6 +266,7 @@ const CalendarField: React.FC<{
 	}
 	
 	const handleDateSelect = (date: Date) => {
+		if (disabled) return;
 		if (isDateAvailable(date)) {
 			onDateSelect(formatDate(date))
 		}
@@ -314,10 +319,10 @@ const CalendarField: React.FC<{
 							} ${
 								isDateSelected(day.fullDate) ? 'selected' : ''
 							} ${
-								!isDateAvailable(day.fullDate) ? 'disabled' : ''
+								!isDateAvailable(day.fullDate) || disabled ? 'disabled' : ''
 							}`}
 							onClick={() => handleDateSelect(day.fullDate)}
-							disabled={!isDateAvailable(day.fullDate)}
+							disabled={!isDateAvailable(day.fullDate) || disabled}
 						>
 							{day.date}
 						</button>
@@ -334,7 +339,8 @@ const CourseSelectionField: React.FC<{
 	courses: Array<{id: string, name: string, duration: string, price: string}>;
 	selectedCourse: string;
 	onCourseSelect: (courseId: string) => void;
-}> = ({ label, courses, selectedCourse, onCourseSelect }) => {
+	disabled?: boolean;
+}> = ({ label, courses, selectedCourse, onCourseSelect, disabled = false }) => {
 	return (
 		<div className="form-field">
 			<label className="field-label">{label}</label>
@@ -342,8 +348,8 @@ const CourseSelectionField: React.FC<{
 				{courses.map((course) => (
 					<div 
 						key={course.id} 
-						className={`course-grid-item ${selectedCourse === course.id ? 'selected' : ''}`}
-						onClick={() => onCourseSelect(course.id)}
+						className={`course-grid-item ${selectedCourse === course.id ? 'selected' : ''} ${disabled ? 'disabled' : ''}`}
+						onClick={() => !disabled && onCourseSelect(course.id)}
 					>
 						<div className="course-name">{course.name}</div>
 						<div className="course-duration">{course.duration}</div>
@@ -460,8 +466,26 @@ export const PublishCoachBooking: React.FC = () => {
 			
 			// 预填充日期
 			if (editData.date) {
-				const dateStr = editData.date + ' 星期四 10:00'
-				setSelectedDate(dateStr)
+				// 将日期格式转换为CalendarField组件期望的格式
+				// editData.date 格式如 "2025年8月15日"
+				// 需要转换为 "08月15日 星期X" 格式
+				const dateMatch = editData.date.match(/(\d+)年(\d+)月(\d+)日/)
+				if (dateMatch) {
+					const year = parseInt(dateMatch[1])
+					const month = parseInt(dateMatch[2])
+					const day = parseInt(dateMatch[3])
+					
+					// 创建日期对象以获取星期几
+					const dateObj = new Date(year, month - 1, day)
+					const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六']
+					const weekday = weekdays[dateObj.getDay()]
+					
+					// 格式化为 "08月15日 星期五" 格式
+					const monthStr = month.toString().padStart(2, '0')
+					const dayStr = day.toString().padStart(2, '0')
+					const dateStr = `${monthStr}月${dayStr}日 ${weekday}`
+					setSelectedDate(dateStr)
+				}
 			}
 			
 			// 预填充课程类型
@@ -533,12 +557,14 @@ export const PublishCoachBooking: React.FC = () => {
 					options={storeOptions}
 					values={selectedStores}
 					onChange={setSelectedStores}
+					disabled={!!editData}
 				/>
 				
 				<CalendarField 
 					label="日期选择" 
 					selectedDate={selectedDate}
 					onDateSelect={setSelectedDate}
+					disabled={!!editData}
 				/>
 				
 				{selectedDate && (
@@ -553,6 +579,7 @@ export const PublishCoachBooking: React.FC = () => {
 					courses={courseOptions}
 					selectedCourse={selectedCourse}
 					onCourseSelect={setSelectedCourse}
+					disabled={!!editData}
 				/>
 				
 				<CoachSelectionField 

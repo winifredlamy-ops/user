@@ -588,3 +588,36 @@
 	background: #f0fdf4;
 	border-color: #4CAF50;
 }
+
+/* 禁用状态样式 */
+.checkbox-item input:disabled {
+	cursor: not-allowed;
+}
+
+.checkbox-item:has(input:disabled) {
+	opacity: 0.7;
+	cursor: not-allowed;
+	background: #f8f9fa;
+}
+
+.checkbox-item:has(input:disabled):hover {
+	background: #f8f9fa;
+	border-color: #e5e7eb;
+}
+
+.course-grid-item.disabled {
+	opacity: 0.7;
+	cursor: not-allowed;
+	background: #f8f9fa;
+}
+
+.course-grid-item.disabled:hover {
+	transform: none;
+	box-shadow: none;
+}
+
+.calendar-day:disabled,
+.calendar-container.disabled .calendar-day {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
