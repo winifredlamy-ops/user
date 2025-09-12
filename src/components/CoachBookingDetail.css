@@ -414,12 +414,12 @@
 
 /* 不可取消弹窗样式 */
 .cannot-cancel-modal .modal-header {
-	background: #fef3cd;
-	border-bottom: 1px solid #f59e0b;
+	background: #f0fdf4;
+	border-bottom: 1px solid #4CAF50;
 }
 
 .cannot-cancel-modal .modal-header h3 {
-	color: #92400e;
+	color: #166534;
 	font-weight: 700;
 }
 
@@ -435,7 +435,7 @@
 }
 
 .cannot-cancel-message {
-	color: #92400e !important;
+	color: #166534 !important;
 	font-weight: 600 !important;
 	font-size: 16px !important;
 	margin: 0 !important;
@@ -444,11 +444,11 @@
 }
 
 .cannot-cancel-modal .modal-btn.primary.single {
-	background: #f59e0b;
+	background: #4CAF50;
 	color: white;
 	font-weight: 600;
 }
 
 .cannot-cancel-modal .modal-btn.primary.single:hover {
-	background: #d97706;
+	background: #45a049;
 }
