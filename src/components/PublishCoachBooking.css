@@ -230,24 +230,34 @@
 
 .refund-notice {
 	margin-top: 16px;
-	padding: 12px;
-	background: #f9fafb;
+	padding: 16px;
+	background: #f0fdf4;
 	border-radius: 8px;
-	border: 1px solid #e5e7eb;
+	border: 2px solid #4CAF50;
+	box-shadow: 0 4px 12px rgba(76, 175, 80, 0.15);
 }
 
 .notice-title {
-	font-size: 14px;
-	color: #1f2937;
-	font-weight: 500;
-	margin: 0 0 8px 0;
+	font-size: 16px;
+	color: #166534;
+	font-weight: 700;
+	margin: 0 0 10px 0;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.notice-title::before {
+	content: "⚠️";
+	font-size: 18px;
 }
 
 .notice-text {
-	font-size: 13px;
-	color: #6b7280;
+	font-size: 14px;
+	color: #166534;
 	line-height: 1.6;
-	margin: 0 0 4px 0;
+	margin: 0 0 6px 0;
+	font-weight: 500;
 }
 
 .notice-text:last-child {

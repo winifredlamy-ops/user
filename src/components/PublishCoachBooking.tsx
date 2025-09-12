@@ -50,13 +50,24 @@ const CheckboxField: React.FC<{
 	values: string[];
 	onChange: (values: string[]) => void;
 	disabled?: boolean;
-}> = ({ label, options, values, onChange, disabled = false }) => {
+	singleSelect?: boolean;
+}> = ({ label, options, values, onChange, disabled = false, singleSelect = false }) => {
 	const handleCheckboxChange = (option: string) => {
 		if (disabled) return;
-		if (values.includes(option)) {
-			onChange(values.filter(v => v !== option));
+		if (singleSelect) {
+			// 单选模式：如果点击已选中的选项则取消选择，否则只选择当前选项
+			if (values.includes(option)) {
+				onChange([]);
+			} else {
+				onChange([option]);
+			}
 		} else {
-			onChange([...values, option]);
+			// 多选模式：原来的逻辑
+			if (values.includes(option)) {
+				onChange(values.filter(v => v !== option));
+			} else {
+				onChange([...values, option]);
+			}
 		}
 	};
 
@@ -80,6 +91,7 @@ const CheckboxField: React.FC<{
 		</div>
 	)
 }
+
 
 // 模拟场地数据
 const venues: Venue[] = [
@@ -560,6 +572,7 @@ export const PublishCoachBooking: React.FC = () => {
 					values={selectedStores}
 					onChange={setSelectedStores}
 					disabled={!!editData}
+					singleSelect={true}
 				/>
 				
 				<CalendarField 
@@ -655,13 +668,13 @@ export const PublishCoachBooking: React.FC = () => {
 				
 				<div className="coupon-item">
 					<input type="checkbox" id="store-pay" className="coupon-checkbox" />
-					<label htmlFor="store-pay" className="coupon-label">储值支付</label>
+					<label htmlFor="store-pay" className="coupon-label">微信支付</label>
 				</div>
 				
 				<div className="refund-notice">
 					<p className="notice-title">退课须知：</p>
 					<p className="notice-text">距离开课时间大于6小时取消预约，支持全额退款；</p>
-					<p className="notice-text">距离开课时间不满6小时取消预约，不支持退款。</p>
+					<p className="notice-text">距离开课时间不满6小时，不可取消。</p>
 				</div>
 			</div>
 			
