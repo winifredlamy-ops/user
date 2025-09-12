@@ -440,6 +440,7 @@ export const PublishCoachBooking: React.FC = () => {
 	const [studentNickname, setStudentNickname] = useState('')
 	const [remarks, setRemarks] = useState('')
 	const [showToast, setShowToast] = useState(false)
+	const [selectedValueOption, setSelectedValueOption] = useState<string>('')
 	
 	// 模拟教练数据库
 	const coachDatabase = [
@@ -638,8 +639,18 @@ export const PublishCoachBooking: React.FC = () => {
 				</div>
 				
 				<div className="coupon-values">
-					<span className="value-option">充500赠100</span>
-					<span className="value-option">充1000赠250</span>
+					<span 
+						className={`value-option ${selectedValueOption === '500' ? 'selected' : ''}`}
+						onClick={() => setSelectedValueOption(selectedValueOption === '500' ? '' : '500')}
+					>
+						充500赠100
+					</span>
+					<span 
+						className={`value-option ${selectedValueOption === '1000' ? 'selected' : ''}`}
+						onClick={() => setSelectedValueOption(selectedValueOption === '1000' ? '' : '1000')}
+					>
+						充1000赠250
+					</span>
 				</div>
 				
 				<div className="coupon-item">
