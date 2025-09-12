@@ -591,6 +591,7 @@ export const PublishCoachBooking: React.FC = () => {
 				/>
 				
 				{/* 学员信息 */}
+				<div className="booking-section">
 				<h3 className="section-title">学员信息</h3>
 				
 				<div className="form-field">
@@ -651,6 +652,8 @@ export const PublishCoachBooking: React.FC = () => {
 					<p className="notice-text">距离开课时间大于6小时取消预约，支持全额退款；</p>
 					<p className="notice-text">距离开课时间不满6小时取消预约，不支持退款。</p>
 				</div>
+			</div>
+			
 			</div>
 			
 			<div className="publish-actions">
