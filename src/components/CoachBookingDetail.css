@@ -318,13 +318,13 @@
 }
 
 .change-btn {
-	background: #90EE90;
-	color: #2d5a2d;
-	border: 1px solid #7dd87d;
+	background: #4CAF50;
+	color: white;
+	border: 1px solid #4CAF50;
 }
 
 .change-btn:hover {
-	background: #7dd87d;
+	background: #45a049;
 }
 
 .confirm-btn {
@@ -410,4 +410,45 @@
 
 .modal-btn.primary.single:hover {
 	background: #f9fafb;
+}
+
+/* 不可取消弹窗样式 */
+.cannot-cancel-modal .modal-header {
+	background: #fef3cd;
+	border-bottom: 1px solid #f59e0b;
+}
+
+.cannot-cancel-modal .modal-header h3 {
+	color: #92400e;
+	font-weight: 700;
+}
+
+.cannot-cancel-notice {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+}
+
+.notice-icon {
+	font-size: 40px;
+}
+
+.cannot-cancel-message {
+	color: #92400e !important;
+	font-weight: 600 !important;
+	font-size: 16px !important;
+	margin: 0 !important;
+	text-align: center;
+	line-height: 1.5;
+}
+
+.cannot-cancel-modal .modal-btn.primary.single {
+	background: #f59e0b;
+	color: white;
+	font-weight: 600;
+}
+
+.cannot-cancel-modal .modal-btn.primary.single:hover {
+	background: #d97706;
 }

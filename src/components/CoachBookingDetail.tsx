@@ -45,10 +45,40 @@ const CancelOrderModal: React.FC<{
 	);
 };
 
+// 不可取消提示弹窗组件
+const CannotCancelModal: React.FC<{
+	isOpen: boolean;
+	onClose: () => void;
+}> = ({ isOpen, onClose }) => {
+	if (!isOpen) return null;
+
+	return (
+		<div className="modal-overlay" onClick={onClose}>
+			<div className="cancel-modal cannot-cancel-modal" onClick={(e) => e.stopPropagation()}>
+				<div className="modal-header">
+					<h3>提示</h3>
+				</div>
+				<div className="modal-content">
+					<div className="cannot-cancel-notice">
+						<div className="notice-icon">⚠️</div>
+						<p className="cannot-cancel-message">距离开课时间不满6小时，不可取消</p>
+					</div>
+				</div>
+				<div className="modal-actions">
+					<button className="modal-btn primary single" onClick={onClose}>
+						我知道了
+					</button>
+				</div>
+			</div>
+		</div>
+	);
+};
+
 export const CoachBookingDetail: React.FC = () => {
 	const navigate = useNavigate()
 	const location = useLocation()
 	const [showCancelModal, setShowCancelModal] = useState(false)
+	const [showCannotCancelModal, setShowCannotCancelModal] = useState(false)
 	
 	// 从location state获取预约数据
 	const bookingData = location.state || {}
@@ -68,8 +98,50 @@ export const CoachBookingDetail: React.FC = () => {
 		intro: '资深网球教练，拥有10年教学经验。擅长初学者指导和技术提升。耐心细致，因材施教。'
 	}
 	
+	// 检查是否可以取消订单（距离开课时间是否大于6小时）
+	const canCancelOrder = () => {
+		const dateStr = bookingData.date || '2025年8月15日'
+		const timeStr = bookingData.timeSlot || '10:00-11:00'
+		
+		// 解析日期字符串
+		const dateMatch = dateStr.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/)
+		if (!dateMatch) return false
+		
+		const [, year, month, day] = dateMatch
+		
+		// 解析时间字符串（取开始时间）
+		const timeMatch = timeStr.match(/(\d{1,2}):(\d{2})/)
+		if (!timeMatch) return false
+		
+		const [, hour, minute] = timeMatch
+		
+		// 创建课程开始时间
+		const courseDate = new Date(
+			parseInt(year), 
+			parseInt(month) - 1, 
+			parseInt(day), 
+			parseInt(hour), 
+			parseInt(minute)
+		)
+		
+		// 获取当前时间
+		const now = new Date()
+		
+		// 计算时间差（毫秒）
+		const timeDiff = courseDate.getTime() - now.getTime()
+		
+		// 6小时 = 6 * 60 * 60 * 1000 毫秒
+		const sixHours = 6 * 60 * 60 * 1000
+		
+		return timeDiff > sixHours
+	}
+	
 	const handleCancelOrder = () => {
-		setShowCancelModal(true)
+		if (canCancelOrder()) {
+			setShowCancelModal(true)
+		} else {
+			setShowCannotCancelModal(true)
+		}
 	}
 	
 	const handleConfirmCancel = () => {
@@ -79,6 +151,10 @@ export const CoachBookingDetail: React.FC = () => {
 	
 	const handleCloseCancelModal = () => {
 		setShowCancelModal(false)
+	}
+	
+	const handleCloseCannotCancelModal = () => {
+		setShowCannotCancelModal(false)
 	}
 	
 	return (
@@ -199,6 +275,11 @@ export const CoachBookingDetail: React.FC = () => {
 				isOpen={showCancelModal}
 				onClose={handleCloseCancelModal}
 				onConfirm={handleConfirmCancel}
+			/>
+			
+			<CannotCancelModal 
+				isOpen={showCannotCancelModal}
+				onClose={handleCloseCannotCancelModal}
 			/>
 		</div>
 	)
