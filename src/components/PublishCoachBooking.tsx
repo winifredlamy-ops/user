@@ -537,22 +537,28 @@ export const PublishCoachBooking: React.FC = () => {
 			alert('请填写联系方式和姓名')
 			return
 		}
-		
+
 		setShowToast(true)
 		setTimeout(() => {
-			navigate('/coach-booking-notification', { 
-				state: {
-					stores: selectedStores,
-					date: selectedDate,
-					course: selectedCourse,
-					timeSlot: selectedSlot?.timeSlotId,
-					venue: selectedSlot?.venueId,
-					coach: selectedCoach,
-					studentPhone,
-					studentNickname,
-					remarks
-				}
-			})
+			if (editData) {
+				// 如果是编辑模式，返回到"我的约课"页面
+				navigate('/coach-booking')
+			} else {
+				// 如果是新建模式，导航到通知页面
+				navigate('/coach-booking-notification', {
+					state: {
+						stores: selectedStores,
+						date: selectedDate,
+						course: selectedCourse,
+						timeSlot: selectedSlot?.timeSlotId,
+						venue: selectedSlot?.venueId,
+						coach: selectedCoach,
+						studentPhone,
+						studentNickname,
+						remarks
+					}
+				})
+			}
 		}, 2000)
 	}
 	
