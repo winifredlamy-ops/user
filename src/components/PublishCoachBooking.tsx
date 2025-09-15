@@ -453,6 +453,7 @@ export const PublishCoachBooking: React.FC = () => {
 	const [remarks, setRemarks] = useState('')
 	const [showToast, setShowToast] = useState(false)
 	const [selectedValueOption, setSelectedValueOption] = useState<string>('')
+	const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<string>('')
 	
 	// 模拟教练数据库
 	const coachDatabase = [
@@ -647,28 +648,42 @@ export const PublishCoachBooking: React.FC = () => {
 				<h3 className="section-title">优惠卡券</h3>
 				
 				<div className="coupon-item">
-					<input type="checkbox" id="store-value" className="coupon-checkbox" />
+					<input
+						type="radio"
+						id="store-value"
+						name="payment-method"
+						className="coupon-checkbox"
+						checked={selectedPaymentMethod === 'store-value'}
+						onChange={() => setSelectedPaymentMethod('store-value')}
+					/>
 					<label htmlFor="store-value" className="coupon-label">储值并付款</label>
 				</div>
-				
+
 				<div className="coupon-values">
-					<span 
+					<span
 						className={`value-option ${selectedValueOption === '500' ? 'selected' : ''}`}
 						onClick={() => setSelectedValueOption(selectedValueOption === '500' ? '' : '500')}
 					>
 						充500赠100
 					</span>
-					<span 
+					<span
 						className={`value-option ${selectedValueOption === '1000' ? 'selected' : ''}`}
 						onClick={() => setSelectedValueOption(selectedValueOption === '1000' ? '' : '1000')}
 					>
 						充1000赠250
 					</span>
 				</div>
-				
+
 				<div className="coupon-item">
-					<input type="checkbox" id="store-pay" className="coupon-checkbox" />
-					<label htmlFor="store-pay" className="coupon-label">微信支付</label>
+					<input
+						type="radio"
+						id="wechat-pay"
+						name="payment-method"
+						className="coupon-checkbox"
+						checked={selectedPaymentMethod === 'wechat-pay'}
+						onChange={() => setSelectedPaymentMethod('wechat-pay')}
+					/>
+					<label htmlFor="wechat-pay" className="coupon-label">微信支付</label>
 				</div>
 				
 				<div className="refund-notice">
