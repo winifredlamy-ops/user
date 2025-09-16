@@ -377,9 +377,9 @@ const CourseSelectionField: React.FC<{
 }
 
 // 教练选择组件
-const CoachSelectionField: React.FC<{ 
-	label: string; 
-	coaches: Array<{id: string, name: string}>;
+const CoachSelectionField: React.FC<{
+	label: string;
+	coaches: Array<{id: string, name: string, avatar?: string}>;
 	selectedCoach: string;
 	onCoachSelect: (coachId: string) => void;
 }> = ({ label, coaches, selectedCoach, onCoachSelect }) => {
@@ -388,11 +388,12 @@ const CoachSelectionField: React.FC<{
 			<label className="field-label">{label}</label>
 			<div className="coach-grid">
 				{coaches.map((coach) => (
-					<div 
-						key={coach.id} 
+					<div
+						key={coach.id}
 						className={`coach-grid-item ${selectedCoach === coach.id ? 'selected' : ''}`}
 						onClick={() => onCoachSelect(coach.id)}
 					>
+						<div className="coach-avatar">{coach.avatar}</div>
 						<div className="coach-name">{coach.name}</div>
 						{selectedCoach === coach.id && (
 							<div className="coach-check">✓</div>
@@ -457,12 +458,12 @@ export const PublishCoachBooking: React.FC = () => {
 	
 	// 模拟教练数据库
 	const coachDatabase = [
-		{ id: '1', name: '张教练' },
-		{ id: '2', name: '李教练' },
-		{ id: '3', name: '王教练' },
-		{ id: '4', name: '陈教练' },
-		{ id: '5', name: '刘教练' },
-		{ id: '6', name: '赵教练' },
+		{ id: '1', name: '张教练', avatar: '👨‍🏫' },
+		{ id: '2', name: '李教练', avatar: '👩‍🏫' },
+		{ id: '3', name: '王教练', avatar: '🧑‍🏫' },
+		{ id: '4', name: '陈教练', avatar: '👨‍💼' },
+		{ id: '5', name: '刘教练', avatar: '👩‍💼' },
+		{ id: '6', name: '赵教练', avatar: '🧑‍💼' },
 	]
 	
 	// 如果有编辑数据，预填充表单
