@@ -379,7 +379,7 @@ const CourseSelectionField: React.FC<{
 // 教练选择组件
 const CoachSelectionField: React.FC<{
 	label: string;
-	coaches: Array<{id: string, name: string, avatar?: string}>;
+	coaches: Array<{id: string, name: string, avatar?: string, description?: string}>;
 	selectedCoach: string;
 	onCoachSelect: (coachId: string) => void;
 }> = ({ label, coaches, selectedCoach, onCoachSelect }) => {
@@ -395,6 +395,9 @@ const CoachSelectionField: React.FC<{
 					>
 						<div className="coach-avatar">{coach.avatar}</div>
 						<div className="coach-name">{coach.name}</div>
+						{coach.description && (
+							<div className="coach-description">{coach.description}</div>
+						)}
 						{selectedCoach === coach.id && (
 							<div className="coach-check">✓</div>
 						)}
@@ -458,12 +461,12 @@ export const PublishCoachBooking: React.FC = () => {
 	
 	// 模拟教练数据库
 	const coachDatabase = [
-		{ id: '1', name: '张教练', avatar: '👨‍🏫' },
-		{ id: '2', name: '李教练', avatar: '👩‍🏫' },
-		{ id: '3', name: '王教练', avatar: '🧑‍🏫' },
-		{ id: '4', name: '陈教练', avatar: '👨‍💼' },
-		{ id: '5', name: '刘教练', avatar: '👩‍💼' },
-		{ id: '6', name: '赵教练', avatar: '🧑‍💼' },
+		{ id: '1', name: '张教练', avatar: '👨‍🏫', description: '适合初学' },
+		{ id: '2', name: '李教练', avatar: '👩‍🏫', description: '活力型' },
+		{ id: '3', name: '王教练', avatar: '🧑‍🏫', description: '激励型' },
+		{ id: '4', name: '陈教练', avatar: '👨‍💼', description: '技巧专家' },
+		{ id: '5', name: '刘教练', avatar: '👩‍💼', description: '耐心细致' },
+		{ id: '6', name: '赵教练', avatar: '🧑‍💼', description: '战术分析' },
 	]
 	
 	// 如果有编辑数据，预填充表单
