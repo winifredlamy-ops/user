@@ -54,7 +54,7 @@ export const Mine: React.FC = () => {
 			<div className="card profile-card">
 				<div className="avatar">👤</div>
 				<div className="profile-info">
-					<div className="profile-name">林</div>
+					<div className="profile-name">Ten</div>
 					<button className="edit-link" onClick={() => alert('编辑资料')}>编辑资料</button>
 				</div>
 			</div>
