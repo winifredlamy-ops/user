@@ -248,6 +248,25 @@ export const CoachBookingDetail: React.FC = () => {
 					</div>
 				</div>
 				
+				{/* 取消原因信息 - 仅在已取消状态下显示 */}
+				{bookingData.status === 'cancelled' && (
+					<div className="detail-card">
+						<div className="cancel-info">
+							<h3 className="student-title">取消原因</h3>
+							<div className="cancel-details">
+								<div className="order-row">
+									<span className="order-label">取消原因</span>
+									<span className="order-value">教练临时有事取消</span>
+								</div>
+								<div className="order-row">
+									<span className="order-label">退款状态</span>
+									<span className="order-value refunded">已全额退款</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				)}
+
 				<div className="order-info">
 					<div className="order-row">
 						<span className="order-label">订单号</span>

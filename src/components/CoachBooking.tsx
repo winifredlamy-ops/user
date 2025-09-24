@@ -103,6 +103,45 @@ export const CoachBooking: React.FC = () => {
 					</div>
 				</div>
 
+				{/* 预约卡片3 - 已取消状态 */}
+				<div className="reservation-card">
+					<div className="card-header">
+						<div className="title-section">
+							<h3 className="card-title">1对1私教课程-室内60分钟</h3>
+							<div className="date-time">
+								<IconClock />
+								<span>2025年8月12日 16:00-17:00</span>
+							</div>
+						</div>
+						<div className="status-section">
+							<button className="status-btn cancelled">已取消</button>
+						</div>
+					</div>
+					<div className="card-content">
+						<div className="info-row">
+							<IconUser />
+							<span className="info-text">张教练</span>
+						</div>
+						<div className="info-row">
+							<IconMapPin />
+							<span className="info-text">TT网球-24H 南油店 3号场</span>
+						</div>
+						<div className="card-footer">
+							<button className="details-btn" onClick={() => navigate('/coach-booking-detail', {
+								state: {
+									course: '1对1私教课程-室内60分钟',
+									date: '2025年8月12日',
+									timeSlot: '16:00-17:00',
+									venue: '3号场',
+									store: 'TT网球-24H 南油店',
+									coach: '张教练',
+									status: 'cancelled'
+								}
+							})}>详情</button>
+						</div>
+					</div>
+				</div>
+
 				{/* 更多订单 */}
 				<div className="more-orders">
 					<button className="more-btn">查看更多预约记录</button>
