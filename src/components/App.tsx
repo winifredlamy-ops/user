@@ -20,7 +20,6 @@ const IconBook: React.FC = () => <Svg path="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0
 const IconEvents: React.FC = () => <Svg path="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z" />
 const IconOrders: React.FC = () => <Svg path="M9 11H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1Zm11 0h-6a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1Z" />
 const IconMine: React.FC = () => <Svg path="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" />
-
 const Book: React.FC = () => <div className="page"><h1 className="page-title">订场</h1><p className="muted">占位页</p></div>
 const Events: React.FC = () => <div className="page"><h1 className="page-title">活动</h1><p className="muted">占位页</p></div>
 const Orders: React.FC = () => <div className="page"><h1 className="page-title">订单</h1><p className="muted">占位页</p></div>
