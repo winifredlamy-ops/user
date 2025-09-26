@@ -15,7 +15,6 @@ const Svg: React.FC<{ path: string; className?: string }> = ({ path, className }
 		<path d={path} fill="currentColor" />
 	</svg>
 )
-
 const IconHome: React.FC = () => <Svg path="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
 const IconBook: React.FC = () => <Svg path="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" />
 const IconEvents: React.FC = () => <Svg path="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z" />
